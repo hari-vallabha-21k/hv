@@ -13,7 +13,7 @@ const PHOTO_CREDIT = {
 };
 
 const EXPERTISE = [
-  { t: 'Licences', d: 1500 },
+  { t: 'Licences & registrations', d: 1500 },
   { t: 'Tax & audit', d: 1750 },
   { t: 'Payroll & staffing', d: 2000 },
 ];

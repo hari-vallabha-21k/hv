@@ -285,7 +285,7 @@ a:focus-visible .nudge {
   left: 0;
   right: 0;
   z-index: 40;
-  height: var(--hdrH, 80px);
+  height: var(--hdrH, 104px);
   transition: transform 320ms var(--ease);
 }
 .hdr__bg {
@@ -316,15 +316,34 @@ a:focus-visible .nudge {
 }
 .hdr__brand img {
   display: block;
-  width: 64px;
-  height: 44px;
+  width: var(--logo-w, 116px);
+  height: auto;
+  flex: none;
   object-fit: contain;
-  margin: -4px -6px -4px -10px;
+  margin: 0 -2px 0 -8px;
 }
-.hdr__brand span {
+.hdr__name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.hdr__name strong {
   font-family: var(--serif);
-  font-size: 25px;
-  letter-spacing: -0.01em;
+  font-size: var(--brand-fs, 23px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.hdr__name small {
+  max-width: 290px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--tag-fs, 14px);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--ink2);
 }
 .hdr__nav {
   position: relative;
@@ -2195,24 +2214,28 @@ a:focus-visible .nudge {
 .footer__logo-box {
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 48px;
+  width: 108px;
+  height: 78px;
   background: #fff;
   border-radius: 2px;
 }
 .footer__logo-box img {
   display: block;
-  width: 54px;
-  height: 40px;
+  width: 96px;
+  height: 67px;
   object-fit: contain;
 }
 .footer__logo-t {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 500;
+  letter-spacing: 0.04em;
 }
 .footer__brand p {
   margin: 20px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
   color: var(--paper2);
   max-width: 22em;
   line-height: 1.6;
@@ -2520,7 +2543,10 @@ a:focus-visible .nudge {
     --foot-pt: 72px;
     --foot-gap: 56px;
     --fab: 16px;
-    --hdrH: 64px;
+    --hdrH: 76px;
+    --logo-w: 70px;
+    --brand-fs: 15px;
+    --tag-fs: 9.5px;
     --rcv-top: 56px;
     --rcv-r: 14px;
     --rcv-fs: 20px;
@@ -2550,7 +2576,7 @@ a:focus-visible .nudge {
     display: inline-block;
     margin-left: 8px;
   }
-  .footer__link {
+    .footer__link {
     min-height: 44px;
     line-height: 1.3;
     padding: 4px 0;

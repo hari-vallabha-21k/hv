@@ -7,7 +7,7 @@
  * Limits quoted in `about` are the commonly applied ones; the drawer notes that
  * rules change and that HV confirms what applies before filing. Re-check them yearly.
  */
-export const CATEGORIES = ['All', 'Licences', 'Tax & Audit', 'Payroll & Staffing'] as const;
+export const CATEGORIES = ['All', 'Licences & Registrations', 'Tax & Audit', 'Payroll & Staffing'] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 
@@ -29,7 +29,7 @@ export const SERVICES: Service[] = [
   {
     n: '01',
     name: 'Labour Licence',
-    cat: 'Licences',
+    cat: 'Licences & Registrations',
     about: [
       'A labour licence is the registration a business holds with the Labour Department. For most shops, offices and commercial establishments in Telangana it means Shops & Establishments registration, which records the business and brings it under the rules on working hours, weekly holidays, leave and wages.',
       'Contractors who supply contract workers to other businesses need a separate contract labour licence once they cross the legal limit on workers, and the business using those workers has duties of its own.',
@@ -156,7 +156,7 @@ export const SERVICES: Service[] = [
   {
     n: '06',
     name: 'Trade Licence',
-    cat: 'Licences',
+    cat: 'Licences & Registrations',
     about: [
       'A trade licence is permission from the municipal corporation (GHMC in Hyderabad) to run a particular trade or business from a particular premises. It confirms the activity is allowed at that location and meets local rules on safety and sanitation.',
       'It is needed by shops, restaurants, offices, workshops and most other businesses operating within municipal limits. The fee depends on the type of trade and the size of the premises.',
@@ -201,7 +201,7 @@ export const SERVICES: Service[] = [
   {
     n: '08',
     name: 'FSSAI Licence',
-    cat: 'Licences',
+    cat: 'Licences & Registrations',
     about: [
       'FSSAI (Food Safety and Standards Authority of India) is the body that regulates food safety. Every food business, from a home kitchen or small shop to a manufacturer, needs an FSSAI registration or licence, and its 14-digit number must be shown on packaging, menus and bills.',
       'Which one you need depends mainly on annual turnover. Basic registration covers small businesses up to about ₹12 lakh, a state licence covers turnover up to about ₹20 crore, and a central licence covers larger businesses, importers and some multi-state operations.',
@@ -300,7 +300,7 @@ export const SERVICES: Service[] = [
   {
     n: '12',
     name: 'PSARA Licence',
-    cat: 'Licences',
+    cat: 'Licences & Registrations',
     about: [
       'A PSARA licence is the licence required to run a private security agency, under the Private Security Agencies (Regulation) Act, 2005. No agency may provide security guards or security services without one. It is issued by the state’s Controlling Authority, which for Telangana sits under the state government.',
       'The application covers the agency’s owners and directors, police verification, arrangements for training guards, and the agency’s office and records. Guards supplied by the agency must also meet the training and verification rules.',
@@ -319,6 +319,156 @@ export const SERVICES: Service[] = [
       'We check eligibility and give you the document checklist.',
       'We prepare and file the application and follow it up with the authority.',
       'We remind you before renewal and handle it for you.',
+    ],
+  },
+  {
+    n: '13',
+    name: 'Accounting',
+    cat: 'Tax & Audit',
+    about: [
+      'Accounting is the day-to-day record of your business: every sale, purchase, expense and payment written down in the right place. It is what your GST returns, income tax returns, audit and bank loans are all built from.',
+      'Done regularly, it shows you each month what you earned, what you owe and what you are owed. Done once a year in a rush, mistakes creep in and returns get filed with numbers nobody trusts.',
+      'Clean books also protect you in a tax notice or an audit, because every figure can be traced back to a bill.',
+    ],
+    desc: 'Bookkeeping kept up to date every month, so your returns, audit and loans start from numbers you can trust.',
+    tags: ['Bookkeeping', 'Monthly books', 'Financial statements'],
+    what: 'We write up your books, reconcile them with the bank and prepare your financial statements, so the accounts are ready whenever a filing, audit or lender asks.',
+    who: 'Proprietors, partnership firms and companies that want their accounts kept properly without hiring an accountant.',
+    included: [
+      'Bookkeeping & Ledger Maintenance',
+      'Bank Reconciliation',
+      'Monthly Reports',
+      'Profit & Loss Account and Balance Sheet',
+    ],
+    steps: [
+      'You share bills, bank statements and other records on a regular schedule.',
+      'We record and reconcile them and raise any gaps with you.',
+      'You receive reports and year-end statements ready for filing.',
+    ],
+  },
+  {
+    n: '14',
+    name: 'CMA Reports',
+    cat: 'Tax & Audit',
+    about: [
+      'A CMA report (Credit Monitoring Arrangement report) is the set of financial figures a bank asks for when you apply for a working capital loan, a cash credit limit or an increase in an existing limit.',
+      'It sets out your past results, the current year’s estimate and projections for the coming years, together with the ratios the bank uses to judge how much credit the business can carry.',
+      'The bank reads it closely, so its figures must agree with your accounts. A well-prepared CMA report makes the application easier to assess.',
+    ],
+    desc: 'Credit Monitoring Arrangement reports prepared for your bank loan or working-capital limit application.',
+    tags: ['Bank loans', 'Working capital', 'Projections'],
+    what: 'We prepare your CMA data in the bank’s format, from your accounts and your expected business, so it is ready to submit with the loan application.',
+    who: 'Businesses applying for or renewing a working capital loan, cash credit or overdraft limit.',
+    included: [
+      'CMA Report in the Bank’s Format',
+      'Projected Financial Statements',
+      'Ratio Analysis',
+      'Updates for Renewal or Enhancement of Limits',
+    ],
+    steps: [
+      'You tell us the loan or limit you need and share your accounts.',
+      'We prepare the past, current and projected figures and check them against your books.',
+      'You get the report ready to hand to the bank, with changes if the bank asks.',
+    ],
+  },
+  {
+    n: '15',
+    name: 'Income Tax Filings',
+    cat: 'Tax & Audit',
+    about: [
+      'An income tax return is the yearly statement you file with the Income Tax Department, setting out your income, the deductions you claim and the tax you have already paid. Individuals, firms and companies each file their own kind of return.',
+      'Filing is required once income crosses the limits set for your type of taxpayer, and companies must file even if they made a loss. Refunds are paid only after a return is filed.',
+      'Late or incorrect returns bring fees, interest and notices, so the figures should match your accounts, your TDS credits and your bank records.',
+    ],
+    desc: 'Income tax returns filed on time for individuals, firms and private limited companies.',
+    tags: ['Individuals', 'Firms', 'Private limited', 'Tax planning'],
+    what: 'We prepare and file your income tax return from your accounts and tax statements, and reply to the department if it raises a question.',
+    who: 'Salaried people, professionals, proprietors, partnership firms and private limited companies.',
+    included: [
+      'Returns for Individuals',
+      'Returns for Firms (Proprietorship & Partnership)',
+      'Returns for Private Limited Companies',
+      'Advance Tax Calculation',
+      'Replies to Income Tax Notices',
+    ],
+    steps: [
+      'You send your income details, bank statements and tax certificates.',
+      'We work out your tax, check it against the department’s records and show you the return.',
+      'We file it, e-verify with you and keep the acknowledgement.',
+    ],
+  },
+  {
+    n: '16',
+    name: 'Firm Registrations',
+    cat: 'Licences & Registrations',
+    about: [
+      'Registering a firm gives your business a legal identity, and the type you choose decides your liability, your paperwork and how you can raise money. The three most common choices are a proprietorship, a partnership and a private limited company.',
+      'A proprietorship is the simplest: one owner, with the owner personally responsible for the business. A partnership is run by two or more partners under a partnership deed. A private limited company is a separate legal entity registered with the Registrar of Companies, and its owners’ liability is limited.',
+      'Banks, customers and government departments often ask for proof of registration before they deal with you. The right structure at the start saves a costly change later.',
+    ],
+    desc: 'Proprietorship, partnership and private limited company registrations, with the right structure chosen for you.',
+    tags: ['Proprietorship', 'Partnership', 'Private limited'],
+    what: 'We help you choose the right structure, prepare the documents and complete the registration, then guide you through the registrations that follow.',
+    who: 'People starting a business, and owners changing the form of an existing one.',
+    included: [
+      'Proprietorship Registration',
+      'Partnership Firm Registration & Partnership Deed',
+      'Private Limited Company Registration',
+      'PAN and Bank Account Guidance after Registration',
+    ],
+    steps: [
+      'We talk through your plans and recommend a structure.',
+      'You share the documents on our checklist; we prepare and file the application.',
+      'We follow it up until your certificate is issued.',
+    ],
+  },
+  {
+    n: '17',
+    name: 'Digital Signatures (DSC)',
+    cat: 'Licences & Registrations',
+    about: [
+      'A Digital Signature Certificate (DSC) is the electronic equivalent of your signature. It is stored on a secure USB token and proves that you, and nobody else, signed a document or filing online.',
+      'It is needed to file many returns and forms online: company filings with the Registrar of Companies, GST and income tax filings for companies and firms, and government tenders. Company directors need one to register a company.',
+      'A DSC is issued for a fixed period, so it must be renewed before it expires, or the filings it signs will be rejected.',
+    ],
+    desc: 'Digital signature certificates issued and renewed for filings, tenders and company directors.',
+    tags: ['New DSC', 'Renewal', 'Tenders', 'Company filings'],
+    what: 'We arrange your digital signature certificate from the identity checks to the token, and renew it when it is about to expire.',
+    who: 'Company directors, firms and professionals who file returns online, and bidders in government tenders.',
+    included: [
+      'New DSC for Individuals and Organisations',
+      'DSC Renewal',
+      'USB Token and Setup',
+      'Help Using the DSC on Government Portals',
+    ],
+    steps: [
+      'You share your identity and address documents.',
+      'We complete the application and the identity verification with you.',
+      'You receive the token with your signature, set up and ready to use.',
+    ],
+  },
+  {
+    n: '18',
+    name: 'MSME Registration',
+    cat: 'Licences & Registrations',
+    about: [
+      'MSME registration, now done as Udyam Registration, officially records your business as a Micro, Small or Medium Enterprise. It is done online with your Aadhaar and PAN details and gives you a certificate and number.',
+      'Registered businesses can apply for benefits meant for small businesses, such as priority bank lending, subsidy and credit-linked schemes, and some preference in government purchasing. The size category depends on your investment and turnover.',
+      'The details should match your GST and PAN records, and changes in your business should be updated on the portal.',
+    ],
+    desc: 'Udyam (MSME) registration completed online, so your business can apply for small-business benefits.',
+    tags: ['Udyam', 'Micro, Small & Medium', 'Updates'],
+    what: 'We prepare your details, complete your Udyam registration online and give you the certificate, then update it when your business changes.',
+    who: 'Proprietors, firms and companies in manufacturing, trading or services that want MSME recognition.',
+    included: [
+      'New Udyam (MSME) Registration',
+      'Udyam Certificate',
+      'Updates when Your Details Change',
+    ],
+    steps: [
+      'You send your Aadhaar, PAN and business details.',
+      'We fill in and file the registration on the Udyam portal.',
+      'You receive your certificate and registration number.',
     ],
   },
 ];

@@ -90,8 +90,11 @@ export function Header() {
         <div className="hdr__bg" style={{ opacity: shrunk || menuOpen ? 1 : 0 }} />
         <div className="hdr__inner" style={{ transform: `translateY(${shrunk ? sh / 2 : 0}px)` }}>
           <a href="#hero" className="hdr__brand" aria-label="HV Consultancy, back to top">
-            <img src="/assets/hv-logo.png" alt="" width={64} height={44} />
-            <span>Consultancy</span>
+            <img src="/assets/hv-logo.png" alt="" width={120} height={83} />
+            <span className="hdr__name">
+              <strong>HV CONSULTANCY</strong>
+              <small>Your Trusted Partner in Compliance &amp; Corporate Support.</small>
+            </span>
           </a>
 
           <nav aria-label="Main" className="hdr__nav">

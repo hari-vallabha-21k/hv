@@ -40,11 +40,11 @@ export function Footer() {
           <motion.div className="footer__brand" {...reveal('file')}>
             <div className="footer__logo">
               <span className="footer__logo-box">
-                <img src="/assets/hv-logo.png" alt="HV" width={54} height={40} />
+                <img src="/assets/hv-logo.png" alt="HV" width={96} height={67} />
               </span>
-              <span className="footer__logo-t">Consultancy</span>
+              <span className="footer__logo-t">HV CONSULTANCY</span>
             </div>
-            <p>HR, payroll and statutory compliance for small businesses in Hyderabad.</p>
+            <p>Your Trusted Partner in Compliance &amp; Corporate Support.</p>
           </motion.div>
           <motion.div className="footer__col footer__col--a" {...reveal('file', 80)}>
             <p className="footer__k">SERVICES</p>
