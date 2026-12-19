@@ -44,7 +44,6 @@ export function Footer() {
               </span>
               <span className="footer__logo-t">HV CONSULTANCY</span>
             </div>
-            <p>Your Trusted Partner in Compliance &amp; Corporate Support.</p>
           </motion.div>
           <motion.div className="footer__col footer__col--a" {...reveal('file', 80)}>
             <p className="footer__k">SERVICES</p>

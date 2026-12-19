@@ -93,7 +93,6 @@ export function Header() {
             <img src="/assets/hv-logo.png" alt="" width={120} height={83} />
             <span className="hdr__name">
               <strong>HV CONSULTANCY</strong>
-              <small>Your Trusted Partner in Compliance &amp; Corporate Support.</small>
             </span>
           </a>
 
