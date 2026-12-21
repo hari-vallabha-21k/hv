@@ -1,0 +1,13 @@
+{
+  "name": "HV Consultancy",
+  "short_name": "HV",
+  "description": "Business compliance services in Hyderabad",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbf7ef",
+  "theme_color": "#10264a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/hv-logo.png", "sizes": "886x616", "type": "image/png" }
+  ]
+}
