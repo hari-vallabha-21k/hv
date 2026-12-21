@@ -7,11 +7,11 @@
  * ------------------------------------------------------------------ */
 
 @theme {
-  --color-paper: #f5f1e8;
-  --color-ink: #142a3b;
-  --color-ink2: #627282;
-  --color-teal: #159a98;
-  --color-blue: #1769aa;
+  --color-paper: #fbf7ef;
+  --color-ink: #10264a;
+  --color-ink2: #5d6e8a;
+  --color-teal: #9a6a05;
+  --color-blue: #1d4f91;
   --color-wa: #128c7e;
   --font-serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
   --font-sans: 'Public Sans', system-ui, sans-serif;
@@ -19,25 +19,25 @@
 }
 
 :root {
-  --paper: #f5f1e8;
+  --paper: #fbf7ef;
   --sheet: #ffffff;
-  --ink: #142a3b;
-  --ink2: #627282;
-  --hl: #d4eeed;
-  --green: #159a98;
-  --red: #1769aa;
+  --ink: #10264a;
+  --ink2: #5d6e8a;
+  --hl: #f6e7b8;
+  --green: #9a6a05;
+  --red: #1d4f91;
   --wa: #128c7e;
-  --rule: rgba(20, 42, 59, 0.14);
-  --rule2: rgba(20, 42, 59, 0.3);
-  --paper2: #c9d3dc;
+  --rule: rgba(16, 38, 74, 0.14);
+  --rule2: rgba(16, 38, 74, 0.3);
+  --paper2: #cdd6e6;
   --prule: rgba(255, 255, 255, 0.2);
   --serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
   --sans: 'Public Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --hand: 'Kalam';
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow: 0 1px 1px rgba(20, 42, 59, 0.06), 2px 3px 8px rgba(20, 42, 59, 0.09);
-  --shadow-lift: 1px 1px 1px rgba(20, 42, 59, 0.14), 2px 3px 4px rgba(20, 42, 59, 0.12);
+  --shadow: 0 1px 1px rgba(16, 38, 74, 0.06), 2px 3px 8px rgba(16, 38, 74, 0.09);
+  --shadow-lift: 1px 1px 1px rgba(16, 38, 74, 0.14), 2px 3px 4px rgba(16, 38, 74, 0.12);
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -68,6 +68,10 @@ body {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--green);
+}
+/* On the dark indigo sections the accent is a brighter pink so small text stays readable. */
+.ink {
+  --green: #e8b84a;
 }
 .ink :focus-visible {
   outline-color: #fff;
@@ -115,8 +119,8 @@ main:focus {
   bottom: 0;
   left: var(--ruleX, 104px);
   width: 3px;
-  border-left: 1px solid rgba(21, 154, 152, 0.55);
-  border-right: 1px solid rgba(21, 154, 152, 0.55);
+  border-left: 1px solid rgba(154, 106, 5, 0.55);
+  border-right: 1px solid rgba(154, 106, 5, 0.55);
   z-index: 5;
   pointer-events: none;
 }
@@ -154,7 +158,7 @@ main:focus {
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.14em;
-  color: #4a5b6a;
+  color: #4b5f80;
 }
 .eyebrow--ink {
   font-family: var(--sans);
@@ -175,7 +179,7 @@ main:focus {
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.12em;
-  color: #4a5b6a;
+  color: #4b5f80;
 }
 
 .h2 {
@@ -262,7 +266,7 @@ a:focus-visible .nudge {
   transition: transform 160ms var(--ease), background-color 180ms;
 }
 .btn-ghost:hover {
-  background: rgba(20, 42, 59, 0.05);
+  background: rgba(16, 38, 74, 0.05);
 }
 .btn-hl {
   background: var(--hl);
@@ -441,8 +445,8 @@ a:focus-visible .nudge {
   bottom: 0;
   left: var(--ruleX, 12px);
   width: 3px;
-  border-left: 1px solid rgba(21, 154, 152, 0.55);
-  border-right: 1px solid rgba(21, 154, 152, 0.55);
+  border-left: 1px solid rgba(154, 106, 5, 0.55);
+  border-right: 1px solid rgba(154, 106, 5, 0.55);
 }
 .mmenu__body {
   display: flex;
@@ -562,7 +566,7 @@ a:focus-visible .nudge {
   max-width: 32em;
   font-size: var(--lead, 19px);
   line-height: 1.65;
-  color: #33475a;
+  color: #3b4f73;
   text-wrap: pretty;
 }
 .hero__ctas {
@@ -585,10 +589,10 @@ a:focus-visible .nudge {
 .pinned__paper {
   position: relative;
   transform: rotate(3.5deg);
-  background-color: #fdfbf6;
+  background-color: #fffdf9;
   background-image: var(--grain);
   padding: 12px 12px 50px;
-  box-shadow: 0 1px 1px rgba(20, 42, 59, 0.1), 0 20px 36px -16px rgba(20, 42, 59, 0.4);
+  box-shadow: 0 1px 1px rgba(16, 38, 74, 0.1), 0 20px 36px -16px rgba(16, 38, 74, 0.4);
 }
 .pushpin {
   position: absolute;
@@ -606,7 +610,7 @@ a:focus-visible .nudge {
   width: 18px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(20, 42, 59, 0.28);
+  background: rgba(16, 38, 74, 0.28);
   filter: blur(3px);
   transform: rotate(25deg);
 }
@@ -618,7 +622,7 @@ a:focus-visible .nudge {
   height: 24px;
   border-radius: 50%;
   background: var(--red);
-  box-shadow: inset -3px -4px 0 rgba(20, 42, 59, 0.35), 1px 2px 2px rgba(20, 42, 59, 0.3);
+  box-shadow: inset -3px -4px 0 rgba(16, 38, 74, 0.35), 1px 2px 2px rgba(16, 38, 74, 0.3);
 }
 .pushpin__shine {
   position: absolute;
@@ -633,7 +637,7 @@ a:focus-visible .nudge {
 .pinned__frame {
   position: relative;
   aspect-ratio: 4 / 5;
-  background: #e3e7eb;
+  background: #e8ecf3;
   overflow: hidden;
 }
 .pinned__frame img {
@@ -651,7 +655,7 @@ a:focus-visible .nudge {
   bottom: 6px;
   max-width: calc(100% - 12px);
   padding: 2px 6px;
-  background: rgba(20, 42, 59, 0.55);
+  background: rgba(16, 38, 74, 0.55);
   color: #fff;
   font-size: 11px;
   line-height: 1.4;
@@ -679,7 +683,7 @@ a:focus-visible .nudge {
   position: absolute;
   height: 34px;
   background: rgba(236, 228, 204, 0.82);
-  box-shadow: 0 1px 2px rgba(20, 42, 59, 0.12);
+  box-shadow: 0 1px 2px rgba(16, 38, 74, 0.12);
   clip-path: polygon(2% 0, 98% 4%, 100% 22%, 97% 40%, 100% 62%, 97% 82%, 99% 100%, 1% 96%, 3% 78%, 0 58%, 3% 38%, 0 18%);
   z-index: 3;
 }
@@ -697,12 +701,12 @@ a:focus-visible .nudge {
   transform: rotate(-4deg);
   background: #fff;
   padding: 22px 24px 14px;
-  box-shadow: 0 1px 1px rgba(20, 42, 59, 0.1), 0 16px 28px -14px rgba(20, 42, 59, 0.45);
+  box-shadow: 0 1px 1px rgba(16, 38, 74, 0.1), 0 16px 28px -14px rgba(16, 38, 74, 0.45);
 }
 .index-card__title {
   margin: 0;
   padding-bottom: 6px;
-  border-bottom: 2px solid rgba(21, 154, 152, 0.6);
+  border-bottom: 2px solid rgba(154, 106, 5, 0.6);
   font-family: var(--hand), cursive;
   font-size: 26px;
   font-weight: 700;
@@ -713,7 +717,7 @@ a:focus-visible .nudge {
   align-items: flex-end;
   gap: 10px;
   min-height: 44px;
-  border-bottom: 1px solid rgba(23, 105, 170, 0.22);
+  border-bottom: 1px solid rgba(29, 79, 145, 0.22);
   font-family: var(--hand), cursive;
   font-size: 21px;
   line-height: 1.9;
@@ -761,7 +765,7 @@ a:focus-visible .nudge {
   position: relative;
   background: #e3d8be;
   padding: var(--fold-pad, 64px 64px 72px);
-  box-shadow: 0 1px 0 rgba(20, 42, 59, 0.12), 0 30px 50px -30px rgba(20, 42, 59, 0.45);
+  box-shadow: 0 1px 0 rgba(16, 38, 74, 0.12), 0 30px 50px -30px rgba(16, 38, 74, 0.45);
   display: grid;
   grid-template-columns: var(--about-cols, minmax(0, 1.1fr) minmax(0, 0.9fr));
   gap: var(--about-gap, 64px);
@@ -783,7 +787,7 @@ a:focus-visible .nudge {
   max-width: 34em;
   font-size: 18px;
   line-height: 1.65;
-  color: #33475a;
+  color: #3b4f73;
   text-wrap: pretty;
 }
 .sticky-note {
@@ -792,7 +796,7 @@ a:focus-visible .nudge {
   max-width: 30em;
   padding: 20px 24px 22px;
   background: #f6eeb4;
-  box-shadow: 0 1px 1px rgba(20, 42, 59, 0.1), 0 14px 24px -14px rgba(20, 42, 59, 0.45);
+  box-shadow: 0 1px 1px rgba(16, 38, 74, 0.1), 0 14px 24px -14px rgba(16, 38, 74, 0.45);
 }
 .sticky-note__tape {
   position: absolute;
@@ -803,7 +807,7 @@ a:focus-visible .nudge {
   margin-left: -44px;
   background: rgba(253, 251, 246, 0.75);
   transform: rotate(2deg);
-  box-shadow: 0 1px 2px rgba(20, 42, 59, 0.12);
+  box-shadow: 0 1px 2px rgba(16, 38, 74, 0.12);
 }
 .sticky-note p {
   margin: 0;
@@ -815,10 +819,10 @@ a:focus-visible .nudge {
 .checklist {
   position: relative;
   min-width: 0;
-  background-color: #fdfbf6;
+  background-color: #fffdf9;
   background-image: var(--grain);
   padding: 40px 36px 28px;
-  box-shadow: 0 1px 1px rgba(20, 42, 59, 0.1), 0 24px 40px -20px rgba(20, 42, 59, 0.5);
+  box-shadow: 0 1px 1px rgba(16, 38, 74, 0.1), 0 24px 40px -20px rgba(16, 38, 74, 0.5);
 }
 .checklist__clip {
   position: absolute;
@@ -826,7 +830,7 @@ a:focus-visible .nudge {
   top: -18px;
   width: 16px;
   height: 52px;
-  border: 3px solid #8a96a3;
+  border: 3px solid #8e9bb5;
   border-radius: 8px;
   border-bottom-color: transparent;
   box-sizing: border-box;
@@ -840,7 +844,7 @@ a:focus-visible .nudge {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.12em;
-  color: #4a5b6a;
+  color: #4b5f80;
 }
 .checklist li {
   display: grid;
@@ -848,7 +852,7 @@ a:focus-visible .nudge {
   gap: 14px;
   align-items: center;
   padding: 16px 0;
-  border-bottom: 1px solid rgba(23, 105, 170, 0.22);
+  border-bottom: 1px solid rgba(29, 79, 145, 0.22);
   font-size: 17px;
   line-height: 1.45;
 }
@@ -1017,7 +1021,7 @@ a:focus-visible .nudge {
   justify-content: space-between;
   min-height: 52px;
   margin-top: auto;
-  border-top: 1px solid #e3e7eb;
+  border-top: 1px solid #e8ecf3;
   font-weight: 600;
   font-size: 15px;
   color: var(--ink);
@@ -1040,7 +1044,7 @@ a:focus-visible .nudge {
   flex-direction: column;
   gap: 14px;
   padding: 28px 26px 24px;
-  background: #1b3447;
+  background: #173058;
   border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
   transition: transform 260ms var(--ease), border-color 260ms, background-color 260ms;
@@ -1180,7 +1184,7 @@ a:focus-visible .nudge {
   .svc-card:hover .svc-card__inner {
     transform: translateY(-6px);
     border-color: var(--green);
-    background-color: #203c51;
+    background-color: #1d3a66;
   }
   .svc-card:hover .svc-card__mark {
     transform: scaleX(1);
@@ -1210,7 +1214,7 @@ a:focus-visible .nudge {
 .drawer__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(20, 42, 59, 0.55);
+  background: rgba(16, 38, 74, 0.55);
   opacity: 0;
   transition: opacity 320ms var(--ease);
 }
@@ -1267,7 +1271,7 @@ a:focus-visible .nudge {
   width: 44px;
   height: 44px;
   margin-bottom: 8px;
-  background: #fdfbf6;
+  background: #fffdf9;
   border: 0;
   border-radius: 50%;
   font-size: 22px;
@@ -1288,7 +1292,7 @@ a:focus-visible .nudge {
 .drawer__sheet {
   min-height: 100%;
   box-sizing: border-box;
-  background-color: #fdfbf6;
+  background-color: #fffdf9;
   background-image: var(--grain);
   padding: var(--dr-pad, 40px 40px 48px);
   color: var(--ink);
@@ -1305,14 +1309,14 @@ a:focus-visible .nudge {
   margin: 18px 0 0;
   font-size: 18px;
   line-height: 1.65;
-  color: #33475a;
+  color: #3b4f73;
   text-wrap: pretty;
 }
 .drawer__about p {
   margin: 14px 0 0;
   font-size: 16px;
   line-height: 1.7;
-  color: #33475a;
+  color: #3b4f73;
   text-wrap: pretty;
 }
 .drawer__who {
@@ -1338,7 +1342,7 @@ a:focus-visible .nudge {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.12em;
-  color: #4a5b6a;
+  color: #4b5f80;
 }
 .drawer__docs li {
   display: grid;
@@ -1346,7 +1350,7 @@ a:focus-visible .nudge {
   gap: 14px;
   align-items: center;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(23, 105, 170, 0.22);
+  border-bottom: 1px solid rgba(29, 79, 145, 0.22);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -1361,7 +1365,7 @@ a:focus-visible .nudge {
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 12px;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(20, 42, 59, 0.12);
+  border-bottom: 1px solid rgba(16, 38, 74, 0.12);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -1375,7 +1379,7 @@ a:focus-visible .nudge {
   margin: 24px 0 0;
   font-size: 14px;
   line-height: 1.55;
-  color: #4a5b6a;
+  color: #4b5f80;
 }
 .drawer__ctas {
   display: flex;
@@ -1624,7 +1628,7 @@ a:focus-visible .nudge {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: stretch;
-  background: #f1f3f5;
+  background: #f3f5f9;
 }
 .contact__side {
   grid-column: var(--mf, 1 / span 5);
@@ -1677,7 +1681,7 @@ a:focus-visible .nudge {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: var(--green);
+  color: #e8b84a;
 }
 .contact__v {
   display: block;
@@ -1706,7 +1710,7 @@ a:focus-visible .nudge {
   height: 140px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
-  background: #1b3447;
+  background: #173058;
 }
 .map__loading {
   position: absolute;
@@ -1785,7 +1789,7 @@ a:focus-visible .nudge {
   align-items: baseline;
   gap: 12px;
   padding-bottom: 18px;
-  border-bottom: 1px solid #e3e7eb;
+  border-bottom: 1px solid #e8ecf3;
 }
 .enquiry__title {
   font-family: var(--serif);
@@ -1836,9 +1840,9 @@ a:focus-visible .nudge {
   box-sizing: border-box;
   height: 58px;
   padding: 22px 16px 6px;
-  border: 1px solid #d5dce2;
+  border: 1px solid #d9e0ec;
   border-radius: 2px;
-  background: #fafaf7;
+  background: #fffcf7;
   font-family: var(--sans);
   font-size: 18px;
   color: var(--ink);
@@ -2068,7 +2072,7 @@ a:focus-visible .nudge {
 .wa-preview {
   margin-top: 32px;
   padding-top: 28px;
-  border-top: 1px solid #e3e7eb;
+  border-top: 1px solid #e8ecf3;
 }
 .wa-preview__k {
   margin: 0 0 12px;
@@ -2097,7 +2101,7 @@ a:focus-visible .nudge {
   position: relative;
   min-width: 0;
   max-width: 460px;
-  background: #e7f5f4;
+  background: #fbf1d9;
   border-radius: 12px 12px 12px 2px;
   padding: 12px 16px 10px;
   font-size: 16px;
@@ -2115,7 +2119,7 @@ a:focus-visible .nudge {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #0f7a78;
+  color: #7a5200;
 }
 
 /* § 07 Footer ----------------------------------------------------------- */
@@ -2127,7 +2131,8 @@ a:focus-visible .nudge {
   color: #fff;
 }
 .footer__cta {
-  background: var(--green);
+  --green: #9a6a05;
+  background: linear-gradient(100deg, #8f6200 0%, #b07d10 100%);
   padding: var(--fcta-pad, 48px) var(--gutR, 64px) var(--fcta-pad, 48px) var(--gutL, 136px);
   display: flex;
   flex-wrap: wrap;
@@ -2168,14 +2173,14 @@ a:focus-visible .nudge {
   color: #fff;
 }
 .btn-navy:hover {
-  background: #0d1e2b;
+  background: #0a1a33;
 }
 .btn-white {
   background: #fff;
   color: var(--ink);
 }
 .btn-white:hover {
-  background: #f1f3f5;
+  background: #f3f5f9;
 }
 .btn-navy:active,
 .btn-white:active {
@@ -2242,7 +2247,7 @@ a:focus-visible .nudge {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: var(--green);
+  color: #e8b84a;
 }
 .footer__link {
   display: flex;
@@ -2280,7 +2285,7 @@ a:focus-visible .nudge {
   font-size: var(--fword, clamp(48px, 9.5vw, 168px));
   line-height: 0.9;
   letter-spacing: -0.045em;
-  color: #1e3a4f;
+  color: #1a3560;
   text-wrap: balance;
   overflow-wrap: anywhere;
   user-select: none;
@@ -2397,7 +2402,7 @@ a:focus-visible .nudge {
   border-radius: 50%;
   background: var(--wa);
   color: #fff;
-  box-shadow: 1px 2px 4px rgba(20, 42, 59, 0.25);
+  box-shadow: 1px 2px 4px rgba(16, 38, 74, 0.25);
   transition: transform 160ms var(--ease);
 }
 .fab__btn:active {

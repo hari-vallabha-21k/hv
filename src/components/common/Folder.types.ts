@@ -68,7 +68,7 @@ export const FOLDER_TOKENS = {
   colors: {
     /** Manila, so the folder reads as a paper file on the ink section. */
     frontFlap: '#E6D7B4',
-    flapText: '#142A3B',
+    flapText: '#10264A',
     backPlateFallback: '#B8AC90',
     specularHighlight: 'rgba(255, 255, 255, 0.45)',
   },

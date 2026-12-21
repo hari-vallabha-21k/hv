@@ -1,8 +1,9 @@
 # SEO plan: HV Consultancy site
 
-Written 10 Dec 2026 against the current build (Vite + React single page, nothing deployed yet).
+Written 10 Dec 2026, revised 19 Dec 2026 for the 18-service site (Vite + React single page,
+live at https://hv-consultancy-one.vercel.app on a Vercel address; no custom domain yet).
 
-**Goal.** Get found by business owners in Hyderabad who search for a specific job:
+**Goal.** Get found by business owners and individuals in Hyderabad who search for a specific job:
 - labour licence
 - GST
 - PF (EPFO) and ESI (ESIC)
@@ -14,6 +15,12 @@ Written 10 Dec 2026 against the current build (Vite + React single page, nothing
 - statutory audit
 - payroll management
 - manpower supply
+- accounting
+- CMA reports
+- income tax filing (individuals, firms, private limited companies)
+- firm registration (proprietorship, partnership, private limited)
+- digital signature certificate (DSC)
+- MSME (Udyam) registration
 
 Then turn that search into a call, a WhatsApp message or a form enquiry.
 
@@ -33,14 +40,15 @@ The plan below is built around those two. It doesn't chase volume on national te
 | Priority | Finding | Where | Why it matters |
 | --- | --- | --- | --- |
 | HIGH | **The HTML Google downloads is empty.** The built `dist/index.html` has `<div id="root"></div>` and no text. Every word appears only after JavaScript runs. | `index.html`, `src/main.tsx` | Google can render JavaScript, but it does so later and less reliably. Bing, WhatsApp/LinkedIn link previews and AI search crawlers mostly see a blank page. |
-| HIGH | **One URL for twelve services.** Everything lives on `/`, so one page competes for labour licence, GST, PF, ESI, PSARA, manpower and the rest at once. | whole site | One page can rank for one clear intent. Each service needs its own page to rank for its own searches. |
-| FIXED | ~~The site's services don't match what you sell.~~ Since 10 Dec the site lists the twelve real services, one card each, in `src/data/services.ts`. Liaisoning, bookkeeping and income tax were removed. | `src/data/services.ts` | Google ranks what's on the page, so every service you sell is now named on it. |
+| HIGH | **One URL for eighteen services.** Everything lives on `/`, so one page competes for labour licence, GST, PF, ESI, PSARA, income tax, MSME and the rest at once. | whole site | One page can rank for one clear intent. Each service needs its own page to rank for its own searches. |
+| FIXED | ~~The site's services don't match what you sell.~~ The site lists all 18 real services, one card each, in `src/data/services.ts`. Accounting, CMA reports, income tax filings, firm registrations, DSC and MSME were added on 17 Dec. | `src/data/services.ts` | Google ranks what's on the page, so every service you sell is now named on it. |
+| FIXED | ~~Title and description named only 12 services.~~ The meta description and Open Graph text now name the full range. | `index.html` | The snippet in results matches what the site offers. |
 | HIGH | **Most of the useful content is invisible.** Each service's detail (who needs it, documents, steps) only exists inside the drawer, and only for the service that's open. The other four aren't on the page at all. | `src/components/sections/ServiceDrawer.tsx` | This is the most search-worthy copy on the site, and crawlers can't see it. |
 | HIGH | **No real business details yet.** Phone, email, address, hours and map are placeholders. | `src/lib/site.ts` | Local ranking depends on a real, consistent name, address and phone number ("NAP"), matching the Google Business Profile. |
 | MED | No `robots.txt`, `sitemap.xml`, canonical URL, `og:url` or `og:image`. | `public/`, `index.html` | Basic crawl hygiene. Links shared on WhatsApp show no image. |
 | MED | No structured data (JSON-LD). | `index.html` | Business schema helps Google tie the site to the business: name, address, hours and services. |
 | MED | The H1 ("Compliance handled. Your business, moving forward.") and the services H2 ("What we can help with.") name no service and no city. | `Hero.tsx`, `Services.tsx` | Headings are a strong relevance signal. The service names do appear in the card H3s, which helps. |
-| MED | Title is 72 characters and starts with the brand rather than the service. | `index.html:6` | It gets cut off in results, and nobody searches for the brand yet. |
+| FIXED | ~~Title was 72 characters and brand-first.~~ It is now "Business Compliance Services in Hyderabad \| HV Consultancy" (58 characters), service first. | `index.html:6` | It no longer gets cut off in results. |
 | LOW | Four Google Font families load from Google's servers and block rendering. | `index.html:21-24` | It slows first paint (LCP). Self-hosting two subsets is faster. |
 | LOW | The hero photo is hotlinked from Unsplash, it's stock, and its caption reads "Our desk, Hyderabad". | `Hero.tsx`, `site.ts` | A real office photo helps trust and Google Business Profile reuse, and the caption claim would then be true. |
 | LOW | The favicon is the wide logo PNG. There's no square icon, `apple-touch-icon` or web manifest. | `public/assets/` | Polish: a clean tab icon and home-screen icon. |
@@ -66,6 +74,12 @@ Built from the services you offer:
 10. payroll management
 11. manpower supply
 12. PSARA licence
+13. accounting
+14. CMA reports
+15. income tax filings
+16. firm registrations
+17. digital signatures (DSC)
+18. MSME registration
 
 Volumes are **not verified**. Check each phrase in Google Keyword Planner, and once the
 site is live, in Search Console, before writing the pages. The phrases are realistic
@@ -89,6 +103,12 @@ both spellings naturally.
 | 10 | `/services/payroll-management-hyderabad` | payroll management services Hyderabad | payroll outsourcing · payroll with PF, ESI and PT compliance |
 | 11 | `/services/manpower-supply-hyderabad` | manpower supply services Hyderabad | manpower outsourcing company · contract staffing Hyderabad |
 | 12 | `/services/psara-license-telangana` | PSARA licence in Telangana | security agency licence · PSARA licence documents · PSARA renewal |
+| 13 | `/services/accounting-services-hyderabad` | accounting services Hyderabad | bookkeeping for small business · accounts outsourcing · monthly accounting |
+| 14 | `/services/cma-report-hyderabad` | CMA report for bank loan Hyderabad | CMA data preparation · projected financials for loan · working capital loan CMA |
+| 15 | `/services/income-tax-return-filing-hyderabad` | income tax return filing Hyderabad | ITR filing for firms · company ITR · ITR for individuals and professionals |
+| 16 | `/services/company-registration-hyderabad` | private limited company registration Hyderabad | partnership firm registration · proprietorship registration · firm registration documents |
+| 17 | `/services/digital-signature-certificate-hyderabad` | DSC (digital signature) Hyderabad | class 3 DSC · DSC for GST and MCA · DSC renewal and token |
+| 18 | `/services/msme-udyam-registration-hyderabad` | MSME (Udyam) registration Hyderabad | Udyam certificate · MSME registration documents · Udyam update |
 
 Rules:
 - **No cannibalisation.** EPFO and ESIC get separate pages because people search them
@@ -110,6 +130,18 @@ Rules:
   such as `/compliance-for-security-and-manpower-agencies`, linking to those pages,
   targets a niche that national filing sites largely ignore. Only build it if those
   agencies really are clients you want.
+- **Income tax vs GST/TDS/audit.** Page 15 targets people filing returns (salaried,
+  professionals, firms, companies). Keep it distinct from GST and TDS, and link to them
+  and to accounting and statutory audit, which feed into the return.
+- **Firm registrations (page 16) is three intents in one.** "Private limited company
+  registration" is by far the most searched, so give it the first and longest section.
+  Proprietorship and partnership get their own sections with their own H2s. If Search
+  Console later shows real demand for each, split them into separate pages. Link to
+  MSME and GST, which most new firms need next.
+- **MSME vs DSC vs CMA.** Each has a different buyer and intent, so each keeps its own
+  page. DSC is a small, fast, often-repeat service (GST, MCA and tender filings), so
+  cross-link it from GST, income tax and firm registrations. CMA reports are bought
+  alongside a bank loan, so link them to accounting and statutory audit.
 - **No area doorway pages.** Don't create near-identical pages for each neighbourhood
   ("GST registration in Gachibowli", "… in Kukatpally"). Google treats them as spam.
   The Google Business Profile's service area covers neighbourhoods.
@@ -126,7 +158,9 @@ Rules:
 - [ ] **Real photos**: office, desk, team (with consent). These replace the Unsplash image.
 - [ ] **Facts per service** that you're comfortable publishing: typical turnaround, documents you ask for, fee "from ₹…" if you want to show prices. I won't invent government fees or timelines.
 - [ ] **Confirm the service list for the site**:
-  - Are liaisoning, bookkeeping and income tax still offered? They're on the site but not in your list.
+  - Accounting, CMA reports, income tax filings, firm registrations, DSC and MSME are now on the site. Confirm each is something you deliver yourselves.
+  - For firm registrations, which types do you handle (proprietorship, partnership, LLP, private limited)? I only listed the three you named.
+  - For DSC, which classes (Class 3 signing and encryption) and which tokens do you supply?
   - For labour licence, do you handle Shops and Establishments registration, the contract labour licence, or both?
   - For statutory audit, who signs it (in-house CA or partner firm)?
   - For manpower supply, which roles do you provide?
@@ -139,14 +173,14 @@ Rules:
    technical win.
 2. **Head tags** in `index.html`:
    - Title: `Business Compliance Services in Hyderabad | HV Consultancy` (58 characters).
-   - Description: `Labour licence, GST, PF, ESI, TDS, trade licence, professional tax, FSSAI and PSARA licences, payroll and manpower for Hyderabad businesses.` (about 145 characters).
+   - Description (live): `Labour licence, GST, PF, ESI, TDS, FSSAI, PSARA, audit, accounting, income tax, firm and MSME registration, DSC and payroll in Hyderabad.` (about 150 characters).
    - Canonical URL, `og:url`, `og:image` (a 1200×630 branded card), `twitter:card`.
 3. **`public/robots.txt`** (allow all, point to the sitemap) and **`public/sitemap.xml`**,
    generated from a `SITE.url` setting so they only go live once the domain is known.
 4. **JSON-LD `ProfessionalService`** built from `src/lib/site.ts`: name, url, logo,
    image, telephone, email, `PostalAddress` (Hyderabad, Telangana, IN), opening hours,
    `areaServed`, `sameAs` (Google Business Profile and social links), plus a
-   `hasOfferCatalog` listing the twelve services. It's emitted **only when the
+   `hasOfferCatalog` listing the eighteen services. It's emitted **only when the
    placeholders are replaced**, so fake details never reach Google.
 5. **Fonts**: self-host Newsreader and Public Sans (Latin subset, `font-display: swap`,
    preload the H1 weight). Load Kalam and IBM Plex Mono with lower priority.
@@ -156,18 +190,20 @@ Rules:
 
 ### Phase 2: service pages (the main ranking lever)
 
-- **Done (10 Dec):** the homepage now shows the twelve services as separate cards, one
-  per service, never combined. Each card sits under exactly one filter tab:
-  - **Licences:** labour licence, trade licence, FSSAI, PSARA.
-  - **Tax & Audit:** GST, TDS, professional tax, statutory audit.
-  - **Payroll & Staffing:** EPFO, ESIC, payroll management, manpower supply.
+- **Done (17 Dec):** the homepage shows all 18 services as separate cards, one per
+  service, never combined. Each card sits under exactly one filter tab, and each has an
+  "About this service" explanation in its drawer:
+  - **Licences & Registrations (7):** labour licence, trade licence, FSSAI, PSARA, firm registrations, DSC, MSME.
+  - **Tax & Audit (7):** GST, TDS, professional tax, statutory audit, accounting, CMA reports, income tax filings.
+  - **Payroll & Staffing (4):** EPFO, ESIC, payroll management, manpower supply.
 
-  The footer and the enquiry form list the same twelve.
+  The footer and the enquiry form list the same 18.
 - Add routing (React Router, pre-rendered per route) and one page per row of the keyword map.
 - Build order, by likely demand and how clearly the page can beat a generic national page:
-  1. labour licence, PF, ESI, GST;
-  2. trade licence, FSSAI, professional tax, PSARA;
-  3. TDS, payroll, manpower, statutory audit.
+  1. labour licence, PF, ESI, GST, firm registrations, income tax filings;
+  2. trade licence, FSSAI, professional tax, PSARA, MSME, DSC;
+  3. TDS, payroll, manpower, statutory audit;
+  4. accounting, CMA reports.
 - Each page has:
   - an H1 with the service and the city;
   - what it is and who needs it in Telangana;
@@ -219,7 +255,7 @@ Rules:
 | Phase 1 items 1, 2, 5, 6, 7 | nothing | about half a day of code |
 | Phase 1 items 3, 4 | domain + real NAP | small, once the details exist |
 | Google Business Profile, citations, reviews | your time, NAP, photos | ongoing |
-| Phase 2 service pages (12, built in three batches) | facts per service | about a day of code for routing and the page template, then copy for each page |
+| Phase 2 service pages (18, built in four batches) | facts per service | about a day of code for routing and the page template, then copy for each page |
 | Phase 4 | access to Search Console / analytics accounts | 30 min setup, then monthly |
 
 The biggest results come from three things together: the Google Business Profile with
