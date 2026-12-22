@@ -1,15 +1,8 @@
-export const VALUES = [
-  'Plain answers about what is due and why',
-  'A clear list of the documents we need',
-  'Your papers checked before anything is filed',
-  'Help on the phone or on WhatsApp',
-];
-
 export const WHYS = [
-  { n: '01', t: 'We fill in the forms with you', d: 'Someone who knows these forms fills them in with you, line by line.' },
-  { n: '02', t: 'One list of documents', d: 'One plain list of the documents we need. Nothing extra.' },
-  { n: '03', t: 'One person to call', d: 'One contact to call or message when a notice or due date comes up.' },
-  { n: '04', t: 'Sized for a small business', d: "Advice sized for a small business, not a large company's legal team." },
+  { n: '01', t: 'We fill in the forms with you', d: 'Someone who knows them goes through each line, so nothing is guessed.' },
+  { n: '02', t: 'One list of documents', d: 'You see what is needed at the start. We ask for nothing extra.' },
+  { n: '03', t: 'One person to call', d: 'Call or message when a notice or a due date comes up.' },
+  { n: '04', t: 'Sized for a small business', d: "Practical advice for an owner who doesn't have a legal team." },
 ];
 
 export const STEPS = [

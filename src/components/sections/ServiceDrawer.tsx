@@ -49,7 +49,7 @@ export function ServiceDrawer() {
       >
         <div className="drawer__top">
           <span className="drawer__tab">
-            {s.n} · {s.cat.toUpperCase()}
+            {s.cat.toUpperCase()}
           </span>
           <button type="button" className="drawer__close" onClick={closeDrawer} aria-label="Close service details">
             ×

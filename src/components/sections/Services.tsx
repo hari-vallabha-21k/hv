@@ -1,7 +1,8 @@
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { CATEGORIES, SERVICES, inCategory, type Category, type Service } from '../../data/services';
 import { useSite } from '../../context/SiteContext';
+import { useReducedMotionPref } from '../../hooks/useScroll';
 import { EASE, prefersReducedMotion, reveal, riseChild, riseMask } from '../../lib/motion';
 import { waLink } from '../../lib/site';
 import { WhatsAppIcon } from '../common/Icons';
@@ -12,6 +13,11 @@ export function Services() {
   const { announce } = useSite();
   const [filter, setFilter] = useState<Category>('All');
   const tabs = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const reduced = useReducedMotionPref();
+  // The dark panel opens out to the full width as it scrolls into view.
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'start 0.2'] });
+  const clipPath = useTransform(scrollYProgress, [0, 1], ['inset(0% 4% 0% 4% round 32px)', 'inset(0% 0% 0% 0% round 0px)']);
   const visible = SERVICES.filter((s) => inCategory(s, filter));
 
   const pick = (c: Category) => {
@@ -46,13 +52,15 @@ export function Services() {
   const activeIdx = CATEGORIES.indexOf(filter);
 
   return (
-    <section id="services" className="services section ink" data-screen-label="§03 Services">
+    <motion.section
+      ref={section}
+      id="services"
+      className="services section ink"
+      data-screen-label="§03 Services"
+      style={reduced ? undefined : { clipPath }}
+    >
       <div className="grid12 services__head">
         <div className="services__title">
-          <motion.p className="eyebrow eyebrow--ink" {...reveal('fade')}>
-            <span className="eyebrow__dash" aria-hidden="true" />
-            Our services
-          </motion.p>
           <h2 className="h2x">
             <motion.span className="mask" {...riseMask()}>
               <motion.span {...riseChild()}>What we can</motion.span>
@@ -98,7 +106,6 @@ export function Services() {
 
       <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${activeIdx}`} className="svc-grid">
         <motion.div className="ask-tile" {...reveal('file')}>
-          <span className="ask-tile__dash" aria-hidden="true" />
           <span className="ask-tile__title">Not sure which one you need?</span>
           <span className="ask-tile__body">Describe the problem and we will tell you.</span>
           <a href="#contact" className="ask-tile__link">
@@ -112,7 +119,7 @@ export function Services() {
           ))}
         </AnimatePresence>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -148,8 +155,7 @@ function ServiceCard({ s, index }: { s: Service; index: number }) {
       <motion.div className="svc-card__reveal" {...reveal('file', (index % 3) * 90)}>
         <div className="svc-card__inner" onPointerMove={onMove}>
           <div className="svc-card__top">
-            <span className="svc-card__n">{s.n}</span>
-            <span className="svc-card__cat">{s.cat}</span>
+              <span className="svc-card__cat">{s.cat}</span>
           </div>
           <h3 className="svc-card__h3">
             <span data-name="1" className="svc-card__name">
@@ -158,21 +164,16 @@ function ServiceCard({ s, index }: { s: Service; index: number }) {
             </span>
           </h3>
           <p className="svc-card__desc">{s.desc}</p>
-          <div className="svc-card__tags">
-            {s.tags.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
-          <button
-            ref={detailsBtn}
-            type="button"
-            aria-haspopup="dialog"
-            className="svc-card__details"
-            onClick={(e) => openDrawer(s, e.currentTarget)}
-          >
-            Read the details <span aria-hidden="true">+</span>
-          </button>
           <div className="svc-card__actions">
+            <button
+              ref={detailsBtn}
+              type="button"
+              aria-haspopup="dialog"
+              className="svc-card__details"
+              onClick={(e) => openDrawer(s, e.currentTarget)}
+            >
+              Details <span aria-hidden="true">+</span>
+            </button>
             <button
               type="button"
               data-enquire="1"

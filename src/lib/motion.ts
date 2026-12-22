@@ -73,13 +73,3 @@ export function riseChild(delayMs = 0): MotionProps {
     },
   };
 }
-
-/** A hand-drawn tick that draws itself when in view. */
-export function tickDraw(delayMs = 0): MotionProps {
-  return {
-    initial: { pathLength: 0 },
-    whileInView: { pathLength: 1 },
-    viewport: { once: true, amount: 0 },
-    transition: { duration: 0.52, delay: delayMs / 1000, ease: EASE },
-  };
-}

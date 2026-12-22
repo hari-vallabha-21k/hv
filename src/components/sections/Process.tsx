@@ -52,10 +52,6 @@ export function Process() {
     <section id="process" className="process section" data-screen-label="§05 How it works">
       <div className="grid12 process__head">
         <div className="process__title">
-          <motion.p className="eyebrow" {...reveal('fade')}>
-            <span className="eyebrow__dash" aria-hidden="true" />
-            How it works
-          </motion.p>
           <SplitHeading className="h2 process__h2" text="From a pile of papers to a filed form." />
         </div>
         <motion.p className="process__intro" {...reveal('file', 150)}>

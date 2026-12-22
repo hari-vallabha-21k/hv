@@ -36,19 +36,13 @@ export function WhyUs() {
     <section id="why" className="why ink" data-screen-label="§04 Why choose us">
       <motion.div className="why__head" {...reveal('fade')}>
         <div className="why__title">
-          <p className="eyebrow eyebrow--ink why__eyebrow">
-            <span className="eyebrow__dash" aria-hidden="true" />
-            Why work with us
-          </p>
           <SplitHeading className="h2 why__h2" text="What you can expect from us." />
         </div>
-        <p className="why__sub">Four plain promises about how we handle your file.</p>
       </motion.div>
 
       <div ref={folderRef} className="why__folder">
         <Folder
-          title={'Sorted. Checked.\nFiled.'}
-          subtitle="Everything we do for your business, done the same careful way."
+          title="HV Consultancy"
           hint={open ? 'tap to close' : 'tap the folder'}
           items={ITEMS}
           isOpen={open}

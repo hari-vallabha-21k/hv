@@ -33,30 +33,6 @@ export function Contact() {
 }
 
 function ContactSide() {
-  const map = useRef<HTMLDivElement>(null);
-  const [mapLoaded, setMapLoaded] = useState(false);
-
-  // The map placeholder only "loads" once it's in view, like a lazy embed would.
-  useEffect(() => {
-    const m = map.current;
-    if (!m) return;
-    let t = 0;
-    const io = new IntersectionObserver(
-      (es) => {
-        if (es.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          t = window.setTimeout(() => setMapLoaded(true), 600);
-        }
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(m);
-    return () => {
-      io.disconnect();
-      clearTimeout(t);
-    };
-  }, []);
-
   const rows = [
     { k: 'PHONE', v: SITE.phoneDisplay, href: telHref, ext: false },
     { k: 'WHATSAPP', v: 'Message us on WhatsApp', href: WA_GENERAL, ext: true },
@@ -65,10 +41,6 @@ function ContactSide() {
 
   return (
     <div className="contact__side ink">
-      <motion.p className="eyebrow eyebrow--ink" {...reveal('fade')}>
-        <span className="eyebrow__dash" aria-hidden="true" />
-        Contact
-      </motion.p>
       <SplitHeading className="h2 contact__h2" text="Tell us what" accent="you need." />
       <motion.p className="contact__sub" {...reveal('file', 80)}>
         Call, message or fill in the form. We'll call you within 1 business day.
@@ -90,27 +62,8 @@ function ContactSide() {
           </motion.a>
         ))}
         <motion.div className="contact__office" {...reveal('file', 240)}>
-          <div className="contact__office-top">
-            <span>
-              <span className="contact__k">OFFICE</span>
-              <span className="contact__v">{SITE.address}</span>
-            </span>
-            <span className="contact__hours">{SITE.hours}</span>
-          </div>
-          <div ref={map} className="map">
-            {!mapLoaded ? (
-              <div className="map__loading">MAP LOADS WHEN IN VIEW</div>
-            ) : (
-              <div className="map__ph">
-                <span className="map__road" style={{ top: '38%' }} />
-                <span className="map__road map__road--faint" style={{ top: '72%' }} />
-                <span className="map__road map__road--v" style={{ left: '30%' }} />
-                <span className="map__road map__road--v map__road--faint" style={{ left: '66%' }} />
-                <span className="map__pin" />
-                <span className="map__note">MAP PLACEHOLDER · EMBED TO CONFIRM</span>
-              </div>
-            )}
-          </div>
+          <span className="contact__k">OFFICE</span>
+          <span className="contact__v">{SITE.address}</span>
         </motion.div>
       </div>
     </div>
