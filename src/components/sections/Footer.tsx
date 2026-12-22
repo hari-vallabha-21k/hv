@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { FOOTER_LINKS } from '../../data/content';
 import { SERVICES } from '../../data/services';
 import { useScrollFrame } from '../../hooks/useScroll';
-import { reveal, riseChild, riseMask } from '../../lib/motion';
+import { reveal } from '../../lib/motion';
 import { scrollToY } from '../../lib/scroll';
 import { SITE, WA_GENERAL, mailHref, telHref } from '../../lib/site';
 import { PhoneIcon } from '../common/Icons';
@@ -47,11 +47,13 @@ export function Footer() {
           </motion.div>
           <motion.div className="footer__col footer__col--a" {...reveal('file', 80)}>
             <p className="footer__k">SERVICES</p>
-            {SERVICES.map((s) => (
-              <a key={s.n} href="#services" className="footer__link">
-                {s.name}
-              </a>
-            ))}
+            <div className="footer__list">
+              {SERVICES.map((s) => (
+                <a key={s.n} href="#services" className="footer__link">
+                  {s.name}
+                </a>
+              ))}
+            </div>
           </motion.div>
           <motion.div className="footer__col footer__col--b" {...reveal('file', 160)}>
             <p className="footer__k">COMPANY</p>
@@ -72,12 +74,6 @@ export function Footer() {
             <p className="footer__addr">{SITE.address}</p>
           </motion.div>
         </div>
-
-        <motion.div className="footer__word-mask" {...riseMask()}>
-          <motion.div aria-hidden="true" className="footer__word" {...riseChild(200)}>
-            HV Consultancy<span>.</span>
-          </motion.div>
-        </motion.div>
 
         <div className="footer__bar">
           <span>© 2026 HV Consultancy, Hyderabad</span>

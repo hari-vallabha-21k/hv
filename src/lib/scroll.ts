@@ -31,5 +31,8 @@ export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   const mobile = window.matchMedia('(max-width: 760px)').matches;
-  scrollToY(docTop(el) - (mobile ? 8 : 0), 900);
+  // Keep the heading clear of the fixed header where a section has little top padding.
+  const header = document.querySelector<HTMLElement>('.hdr')?.offsetHeight ?? 0;
+  const pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
+  scrollToY(docTop(el) - Math.max(mobile ? 8 : 0, header + 8 - pad), 900);
 }

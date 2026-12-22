@@ -33,9 +33,6 @@ export function WhyUs() {
 
   return (
     <section id="why" className="why ink" data-screen-label="§04 Why choose us">
-      <div className="sec-num sec-num--ink" aria-hidden="true">
-        § 04
-      </div>
       <motion.div className="why__head" {...reveal('fade')}>
         <div className="why__title">
           <p className="mono-label why__eyebrow">WHY WORK WITH US</p>

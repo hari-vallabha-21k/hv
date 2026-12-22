@@ -109,9 +109,6 @@ export function Process() {
 
   return (
     <section id="process" className="process section" data-screen-label="§05 How it works">
-      <div className="sec-num process__num" aria-hidden="true">
-        § 05
-      </div>
       <div className="grid12 process__head">
         <div className="process__title">
           <motion.p className="mono-label process__eyebrow" {...reveal('fade')}>

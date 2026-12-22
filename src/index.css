@@ -42,6 +42,13 @@
   --prule: rgba(255, 255, 255, 0.2);
   --serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
   --sans: 'Public Sans', system-ui, sans-serif;
+  --gutL: 80px;
+  --gutR: 80px;
+  --sy: 72px;
+  --why-pt: 72px;
+  --why-pb: 72px;
+  --foot-pt: 56px;
+  --tape-mt: 140px;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --hand: 'Kalam';
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -517,8 +524,8 @@ a:focus-visible .nudge {
   grid-template-columns: var(--hero-cols, minmax(0, 1.2fr) minmax(0, 0.8fr));
   gap: var(--hero-gap, 72px);
   align-items: center;
-  padding: var(--hero-pt, 150px) var(--gutR, 64px) var(--hero-pb, 110px) var(--gutL, 136px);
-  min-height: var(--hero-min, 860px);
+  padding: var(--hero-pt, 112px) var(--gutR, 64px) var(--hero-pb, 40px) var(--gutL, 136px);
+  min-height: var(--hero-min, 0px);
   box-sizing: border-box;
 }
 .hero__copy {
@@ -585,7 +592,7 @@ a:focus-visible .nudge {
 .hero__pins {
   position: relative;
   min-width: 0;
-  padding: 24px 0 var(--pins-pb, 150px);
+  padding: 24px 0 var(--pins-pb, 56px);
 }
 .pinned {
   position: relative;
@@ -725,7 +732,7 @@ a:focus-visible .nudge {
   border-bottom: 1px solid rgba(43, 77, 224, 0.22);
   font-family: var(--hand), cursive;
   font-size: 21px;
-  line-height: 1.9;
+  line-height: 1.25;
 }
 .index-card__link {
   display: flex;
@@ -938,7 +945,7 @@ a:focus-visible .nudge {
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
-  margin-top: 64px;
+  margin-top: 32px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 .tabs::-webkit-scrollbar {
@@ -985,8 +992,8 @@ a:focus-visible .nudge {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   grid-auto-flow: dense;
-  gap: 20px;
-  margin-top: 40px;
+  gap: 16px;
+  margin-top: 24px;
 }
 .ask-tile {
   position: relative;
@@ -1449,7 +1456,7 @@ a:focus-visible .nudge {
   align-items: end;
 }
 .process__title {
-  grid-column: var(--mf, 1 / span 6);
+  grid-column: var(--mf, 1 / span 8);
 }
 .process__eyebrow {
   margin: 0 0 18px;
@@ -1457,7 +1464,7 @@ a:focus-visible .nudge {
   color: var(--ink2);
 }
 .process__intro {
-  grid-column: var(--mf, 8 / span 5);
+  grid-column: var(--mf, 9 / span 4);
   margin: 0;
   color: var(--ink2);
   text-wrap: pretty;
@@ -1868,23 +1875,29 @@ a:focus-visible .nudge {
   padding: var(--foot-pt, 96px) var(--gutR, 64px) 0 var(--gutL, 136px);
 }
 .footer__cols {
-  row-gap: 48px;
+  row-gap: 32px;
 }
 .footer__brand {
-  grid-column: var(--mf, 1 / span 4);
+  grid-column: 1 / -1;
   min-width: 0;
 }
 .footer__col {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .footer__col--a {
-  grid-column: var(--mhalf, 6 / span 2);
+  grid-column: var(--mf, 1 / span 7);
 }
 .footer__col--b {
   grid-column: var(--mhalf, 8 / span 2);
 }
 .footer__col--c {
   grid-column: var(--mf, 10 / span 3);
+}
+.footer__list {
+  display: grid;
+  grid-template-columns: repeat(var(--foot-cols, 3), minmax(0, 1fr));
+  column-gap: 24px;
 }
 .footer__logo {
   display: flex;
@@ -1951,25 +1964,6 @@ a:focus-visible .nudge {
   margin: 10px 0 0;
   font-size: 13px;
   color: var(--paper2);
-}
-.footer__word-mask {
-  margin-top: var(--foot-gap, 88px);
-  overflow: hidden;
-  padding-bottom: 0.1em;
-}
-.footer__word {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: var(--fword, clamp(48px, 9.5vw, 168px));
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  color: #1a3560;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  user-select: none;
-}
-.footer__word span {
-  color: var(--accent);
 }
 .footer__bar {
   margin-top: 32px;
@@ -2144,13 +2138,13 @@ a:focus-visible .nudge {
     --gutL: 80px;
     --gutR: 40px;
     --ruleX: 52px;
-    --sy: 112px;
+    --sy: 56px;
     --mf: 1 / -1;
     --mhalf: span 6;
     --steps-cols: minmax(0, 1fr);
     --step-cols: 56px minmax(0, 1fr);
-    --tape-mt: 96px;
-    --hero-pt: 132px;
+    --tape-mt: 104px;
+    --hero-pt: 104px;
     --hero-min: 0px;
   }
   .process__num {
@@ -2204,23 +2198,24 @@ a:focus-visible .nudge {
     --h3w: 30px;
     --h3p: 26px;
     --lead: 18px;
-    --sy: 72px;
-    --hero-pt: 96px;
-    --hero-pb: 56px;
+    --sy: 48px;
+    --hero-pt: 92px;
+    --hero-pb: 24px;
     --hero-min: 0px;
-    --tape-mt: 64px;
+    --tape-mt: 48px;
     --h3c: 24px;
     --fcta-pad: 32px;
     --fword: 13vw;
     --cside-pad: 32px 22px;
     --cform-pad: 28px 20px;
     --why-gap: 28px;
-    --why-pt: 84px;
-    --why-pb: 72px;
+    --why-pt: 48px;
+    --why-pb: 48px;
     --why-meta: 100%;
     --steps-cols: minmax(0, 1fr);
     --step-cols: 56px minmax(0, 1fr);
-    --foot-pt: 72px;
+    --foot-pt: 40px;
+    --foot-cols: 2;
     --foot-gap: 56px;
     --fab: 16px;
     --hdrH: 76px;
@@ -2249,7 +2244,8 @@ a:focus-visible .nudge {
   }
   /* Let the arrow follow the last word when the link wraps. */
   .process__cta {
-    display: inline;
+    display: block;
+    margin-top: 24px;
     line-height: 1.35;
   }
   .process__cta span {
@@ -2279,5 +2275,12 @@ a:focus-visible .nudge {
   }
   .svc-card:hover .svc-card__inner {
     transform: none;
+  }
+}
+
+/* The card below covers this caption on phones. */
+@media (max-width: 760px) {
+  .pinned figcaption {
+    display: none;
   }
 }
