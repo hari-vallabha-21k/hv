@@ -4,8 +4,8 @@
   "description": "Business compliance services in Hyderabad",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#fbf7ef",
-  "theme_color": "#10264a",
+  "background_color": "#f5f7fc",
+  "theme_color": "#0e1f47",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "/assets/hv-logo.png", "sizes": "886x616", "type": "image/png" }

@@ -15,7 +15,7 @@ const ITEMS: FolderItem[] = WHYS.map((w) => ({
 }));
 
 /**
- * "What you can expect from us": the four promises sit in a manila folder.
+ * "What you can expect from us": the four promises sit in a folder.
  * Tap the flap to open or close it. It also opens by itself the first time it
  * scrolls into view, so nobody misses the promises; with reduced motion it
  * starts open.
@@ -43,6 +43,8 @@ export function WhyUs() {
       <div ref={folderRef} className="why__folder">
         <Folder
           title="HV Consultancy"
+          accentColor="#ffb21e"
+          flapTextColor="#0e1f47"
           hint={open ? 'tap to close' : 'tap the folder'}
           items={ITEMS}
           isOpen={open}
