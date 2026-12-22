@@ -12,7 +12,7 @@ export const EMPTY_ENQUIRY: EnquiryValues = { name: '', phone: '', email: '', se
 
 export type EnquiryErrors = Partial<Record<keyof EnquiryValues, string>>;
 
-export const FIELD_ORDER: (keyof EnquiryValues)[] = ['name', 'phone', 'email', 'service'];
+export const FIELD_ORDER: (keyof EnquiryValues)[] = ['service', 'name', 'phone', 'email'];
 
 /** Normalises an Indian mobile number to 10 digits, or returns null. */
 export function normalisePhone(raw: string) {
@@ -36,12 +36,13 @@ export function validateEnquiry(v: EnquiryValues): EnquiryErrors {
   return e;
 }
 
-/** The WhatsApp text the preview bubble shows, and the form sends when no endpoint is set. */
-export function whatsappText(v: Pick<EnquiryValues, 'name' | 'service' | 'message'>) {
-  const name = v.name.trim() || '[your name]';
-  const svc = v.service || '[a service]';
+/** The WhatsApp message the form opens when no endpoint is set. */
+export function whatsappText(v: EnquiryValues) {
+  const need =
+    v.service === 'Not sure yet' ? "I'm not sure which service I need." : `I'd like help with ${v.service}.`;
   const msg = v.message.trim() ? ' ' + v.message.trim() : '';
-  return `Hello HV Consultancy. My name is ${name}. I'd like help with ${svc}.${msg}`;
+  const email = v.email.trim() ? `\nEmail: ${v.email.trim()}` : '';
+  return `Hello HV Consultancy. My name is ${v.name.trim()}. ${need}${msg}\nPhone: ${v.phone.trim()}${email}`;
 }
 
 /**

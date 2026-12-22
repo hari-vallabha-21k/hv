@@ -1,0 +1,180 @@
+/* The enquiry form. */
+.enq {
+  position: relative;
+  max-width: 640px;
+}
+.enq__ring {
+  position: absolute;
+  inset: -12px;
+  border: 2px solid #2b4de0;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+.enq__title {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.enq__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.enq__field {
+  min-width: 0;
+}
+.enq__field--wide {
+  grid-column: 1 / -1;
+}
+.enq__field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.enq__field label small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink2);
+}
+.enq__field input,
+.enq__field select,
+.enq__field textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid #c3cde8;
+  border-radius: 8px;
+  background-color: #fff;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--ink);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.enq__field textarea {
+  height: auto;
+  min-height: 100px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+.enq__field select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%230e1f47' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.enq__field input:focus,
+.enq__field select:focus,
+.enq__field textarea:focus,
+.enq__field select[data-flash] {
+  outline: none;
+  border-color: #2b4de0;
+  box-shadow: 0 0 0 4px rgba(43, 77, 224, 0.16);
+}
+.enq__field [aria-invalid='true'] {
+  border-color: #b4232a;
+}
+.enq__phone {
+  display: flex;
+}
+.enq__phone span {
+  display: grid;
+  place-items: center;
+  padding: 0 13px;
+  border: 1px solid #c3cde8;
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: #eef2fc;
+  font-size: 16px;
+  font-weight: 600;
+}
+.enq__phone input {
+  min-width: 0;
+  border-radius: 0 8px 8px 0;
+}
+.enq__error {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #b4232a;
+}
+.enq__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.enq__send p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink2);
+  text-align: center;
+}
+.enq__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  background: #2b4de0;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+.enq__send .enq__button {
+  width: 100%;
+}
+.enq__button:hover {
+  background: var(--ink);
+}
+.enq__button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.enq__done p {
+  margin: 0 0 24px;
+  max-width: 32em;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+.enq__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.enq__link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #2b4de0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .enq__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

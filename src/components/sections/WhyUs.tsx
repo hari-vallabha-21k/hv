@@ -47,6 +47,8 @@ export function WhyUs() {
       <div ref={folderRef} className="why__folder">
         <Folder
           title={'Sorted. Checked.\nFiled.'}
+          accentColor="#ffb21e"
+          flapTextColor="#0e1f47"
           subtitle="Everything we do for your business, done the same careful way."
           hint={open ? 'tap to close' : 'tap the folder'}
           items={ITEMS}
