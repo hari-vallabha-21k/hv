@@ -7,7 +7,7 @@ const word: Variants = {
   shown: { y: '0%', transition: { duration: 0.9, ease: EASE } },
 };
 
-/** An h2 whose words rise out of a mask one after another. `accent` is set in italic after `text`. */
+/** An h2 whose words rise out of a mask one after another. `accent` is set in the accent colour after `text`. */
 export function SplitHeading({ text, accent, className }: { text: string; accent?: string; className: string }) {
   const words = [
     ...text.split(' ').map((w) => ({ w, em: false })),

@@ -56,7 +56,7 @@ function drawChecklist(ctx: CanvasRenderingContext2D, done: number) {
   ctx.fillStyle = ACCENT;
   ctx.fillRect(0, 0, 600, 22);
   ctx.fillStyle = INK;
-  ctx.font = "600 46px 'Newsreader', Georgia, serif";
+  ctx.font = "600 46px 'Bricolage Grotesque', system-ui, sans-serif";
   ctx.fillText('Compliance file', 52, 112);
   pill(ctx, 52, 138, 190, 10, '#dbe2f3');
 
@@ -82,7 +82,7 @@ function drawChecklist(ctx: CanvasRenderingContext2D, done: number) {
       ctx.stroke();
     }
     ctx.fillStyle = INK;
-    ctx.font = "500 32px 'Public Sans', system-ui, sans-serif";
+    ctx.font = "500 32px 'Plus Jakarta Sans', system-ui, sans-serif";
     ctx.fillText(row, 134, y + 30);
     pill(ctx, 134, y + 46, 150 + ((i * 67) % 170), 9, '#e3e9fb');
   });
@@ -157,7 +157,7 @@ export function createFileScene(canvas: HTMLCanvasElement, still: boolean) {
         ctx.fillStyle = tab.colour;
         ctx.fillRect(0, 0, 256, 96);
         ctx.fillStyle = tab.text;
-        ctx.font = "700 38px 'Public Sans', system-ui, sans-serif";
+        ctx.font = "700 38px 'Plus Jakarta Sans', system-ui, sans-serif";
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(tab.label, 140, 50);

@@ -13,9 +13,9 @@
   --color-accent: #2b4de0;
   --color-sun: #ffb21e;
   --color-wa: #128c7e;
-  --font-serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
-  --font-sans: 'Public Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 /* Palette "Cobalt and marigold". Every colour on the site comes from here. */
@@ -40,9 +40,9 @@
   --rule2: rgba(14, 31, 71, 0.3);
   --paper2: #cbd5f0;
   --prule: rgba(255, 255, 255, 0.2);
-  --serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
-  --sans: 'Public Sans', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --serif: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'Plus Jakarta Sans', system-ui, sans-serif;
   --gutL: 80px;
   --gutR: 80px;
   --sy: 88px;
@@ -53,6 +53,10 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow: 0 1px 1px rgba(14, 31, 71, 0.06), 2px 3px 8px rgba(14, 31, 71, 0.09);
   --shadow-lift: 1px 1px 1px rgba(14, 31, 71, 0.14), 2px 3px 4px rgba(14, 31, 71, 0.12);
+}
+
+em {
+  font-style: normal;
 }
 
 html {
@@ -324,9 +328,18 @@ a:focus-visible .nudge {
   white-space: nowrap;
 }
 /* Mid widths: shrink the name so it never crowds the nav. */
-@media (max-width: 1100px) {
+@media (max-width: 1260px) {
   .hdr__name strong {
-    font-size: var(--brand-fs, 27px);
+    font-size: var(--brand-fs, 26px);
+    letter-spacing: 0.02em;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hdr__inner {
+    padding-inline: 28px;
+  }
+  .hdr__name strong {
+    font-size: 20px;
   }
 }
 .hdr__nav {
@@ -521,7 +534,6 @@ a:focus-visible .nudge {
   margin-top: var(--hand-gap, 12px);
   padding: 0 0.12em 0.06em 0;
   font-family: var(--serif);
-  font-style: italic;
   font-size: var(--h1hand, clamp(30px, 3.2vw, 50px));
   line-height: 1.25;
   color: var(--accent);
@@ -1045,7 +1057,6 @@ a:focus-visible .nudge {
 .drawer__who-t {
   margin: 8px 0 0;
   font-family: var(--serif);
-  font-style: italic;
   font-size: 20px;
   line-height: 1.5;
   text-wrap: pretty;
@@ -1471,7 +1482,6 @@ a:focus-visible .nudge {
 .footer__brand p {
   margin: 20px 0 0;
   font-family: var(--serif);
-  font-style: italic;
   font-size: 18px;
   color: var(--paper2);
   max-width: 22em;
