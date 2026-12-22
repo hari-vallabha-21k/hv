@@ -70,7 +70,6 @@ export function Footer() {
               {SITE.email}
             </a>
             <p className="footer__addr">{SITE.address}</p>
-            <p className="footer__social">{SITE.socialNote}</p>
           </motion.div>
         </div>
 
@@ -83,8 +82,7 @@ export function Footer() {
         <div className="footer__bar">
           <span>© 2026 HV Consultancy, Hyderabad</span>
           <span className="footer__privacy">
-            Privacy: we use the details you send only to reply to your enquiry. We do not share them. (Placeholder note,
-            to confirm.)
+            Privacy: we use the details you send only to reply to your enquiry. We do not share them.
           </span>
           <button type="button" className="to-top" aria-label="Back to top" onClick={() => scrollToY(0, 900)}>
             <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">

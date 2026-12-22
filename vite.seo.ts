@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite';
 import { SERVICES } from './src/data/services';
+import { SITE } from './src/lib/site';
 
 /**
  * Build-time SEO: injects the head tags, structured data and a crawlable copy of the
@@ -20,10 +21,7 @@ const DESCRIPTION =
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/**
- * Only facts we know are included. Phone, e-mail, street address and opening hours are
- * still placeholders in src/lib/site.ts, so they are deliberately left out until real.
- */
+/** Only facts we know are included. Opening hours are not confirmed, so they are left out. */
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -34,7 +32,15 @@ const jsonLd = {
   description: DESCRIPTION,
   slogan: 'Compliance handled.',
   areaServed: { '@type': 'City', name: CITY },
-  address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: 'Telangana', addressCountry: 'IN' },
+  telephone: SITE.phoneTel,
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Dammaiguda',
+    addressLocality: CITY,
+    addressRegion: 'Telangana',
+    addressCountry: 'IN',
+  },
   knowsLanguage: 'en-IN',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -77,6 +83,7 @@ const staticContent = `<div class="seo-static">
       ).join('\n      ')}
       <h2>Contact</h2>
       <p>Talk to ${NAME} in ${CITY} about licences, registrations, tax filings, audit, payroll and manpower.</p>
+      <p>Phone: ${SITE.phoneDisplay}. Email: ${SITE.email}. Office: ${esc(SITE.address)}.</p>
     </div>`;
 
 export function seoPlugin(): Plugin {
