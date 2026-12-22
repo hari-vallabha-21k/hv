@@ -117,7 +117,10 @@ export function createLogoScene(canvas: HTMLCanvasElement, still: boolean) {
 
   let scroll = 0;
   const draw = (seconds: number) => {
-    const target = still ? 0 : clamp01(window.scrollY / 620);
+    // 0 while the logo is in the upper-middle of the screen or below; 1 once it has scrolled away.
+    const box = canvas.getBoundingClientRect();
+    const h = window.innerHeight;
+    const target = still ? 0 : clamp01((h * 0.4 - (box.top + box.height / 2)) / (h * 0.55));
     scroll += (target - scroll) * 0.08;
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
@@ -125,14 +128,14 @@ export function createLogoScene(canvas: HTMLCanvasElement, still: boolean) {
     for (const { mesh, layer } of meshes) {
       const t = still ? 1 : easeOut(clamp01((seconds - layer.delay) / 1.5));
       const [fromZ, spin] = layer.from;
-      mesh.position.z = layer.z * (1 + scroll * 4.5) + (1 - t) * fromZ;
+      mesh.position.z = layer.z * (1 + scroll * 1.8) + (1 - t) * fromZ;
       mesh.rotation.z = (1 - t) * spin;
       const material = mesh.material as THREE.MeshPhysicalMaterial;
       material.transparent = t < 1;
       material.opacity = clamp01(t * 1.6);
     }
 
-    logo.rotation.y = still ? -0.3 : Math.sin(seconds * 0.55) * 0.26 + pointer.x * 0.28 + scroll * 0.9;
+    logo.rotation.y = still ? -0.3 : Math.sin(seconds * 0.55) * 0.26 + pointer.x * 0.28 + scroll * 0.7;
     logo.rotation.x = still ? 0.06 : Math.sin(seconds * 0.4) * 0.05 + pointer.y * 0.16 - scroll * 0.22;
     logo.position.y = still ? 0 : Math.sin(seconds * 0.9) * 6;
     renderer.render(scene, camera);

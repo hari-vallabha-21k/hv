@@ -487,8 +487,8 @@ a:focus-visible .nudge {
   grid-template-columns: var(--hero-cols, minmax(0, 1.12fr) minmax(0, 0.88fr));
   gap: var(--hero-gap, 48px);
   align-items: center;
-  padding: var(--hero-pt, 128px) var(--gutR, 64px) var(--hero-pb, 72px) var(--gutL, 136px);
-  min-height: var(--hero-min, min(720px, 100svh));
+  padding: var(--hero-pt, 128px) var(--gutR, 64px) var(--hero-pb, 32px) var(--gutL, 136px);
+  min-height: var(--hero-min, min(560px, 100svh));
   box-sizing: border-box;
 }
 .hero__copy {
@@ -569,6 +569,9 @@ a:focus-visible .nudge {
 
 /* § 02 About ------------------------------------------------------------ */
 
+.section.about {
+  padding-top: var(--about-pt, 56px);
+}
 .about__grid {
   max-width: 1180px;
   margin: 0 auto;
