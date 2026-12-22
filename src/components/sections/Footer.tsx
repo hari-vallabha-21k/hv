@@ -68,6 +68,9 @@ export function Footer() {
             <a href={telHref} className="footer__link">
               {SITE.phoneDisplay}
             </a>
+            <a href={WA_GENERAL} target="_blank" rel="noopener" className="footer__link">
+              WhatsApp {SITE.phoneDisplay}
+            </a>
             <a href={mailHref} className="footer__link">
               {SITE.email}
             </a>

@@ -7,7 +7,7 @@
   "background_color": "#f5f7fc",
   "theme_color": "#0e1f47",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/assets/hv-logo.png", "sizes": "886x616", "type": "image/png" }
+    { "src": "/icon-96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

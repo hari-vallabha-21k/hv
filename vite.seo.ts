@@ -64,7 +64,6 @@ const headTags = `
     <meta name="twitter:title" content="${NAME} · ${TAGLINE}" />
     <meta name="twitter:description" content="${esc(DESCRIPTION)}" />
     <meta name="twitter:image" content="${SITE_URL}/assets/hv-logo.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
   `;

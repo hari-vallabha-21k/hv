@@ -18,7 +18,7 @@ export function Contact() {
 function ContactSide() {
   const rows = [
     { k: 'Phone', v: SITE.phoneDisplay, href: telHref, ext: false },
-    { k: 'WhatsApp', v: 'Message us on WhatsApp', href: WA_GENERAL, ext: true },
+    { k: 'WhatsApp', v: SITE.phoneDisplay, href: WA_GENERAL, ext: true },
     { k: 'Email', v: SITE.email, href: mailHref, ext: false },
   ];
 
