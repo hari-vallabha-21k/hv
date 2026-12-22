@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { EASE, reveal } from '../../lib/motion';
-import { Logo3D } from '../three/Logo3D';
+import { FileStack3D } from '../three/FileStack3D';
 
 export function Hero() {
   return (
@@ -37,7 +37,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <Logo3D />
+      <FileStack3D />
     </section>
   );
 }

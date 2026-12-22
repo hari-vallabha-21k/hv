@@ -541,36 +541,19 @@ a:focus-visible .nudge {
   margin-top: 32px;
 }
 
-/* The logo, in 3D */
-.logo3d {
+/* The 3D compliance file */
+.file3d {
   position: relative;
   width: 100%;
-  max-width: 640px;
+  max-width: 620px;
   justify-self: center;
-  aspect-ratio: 886 / 660;
+  aspect-ratio: 1 / 1;
 }
-.logo3d::after {
-  content: '';
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 1%;
-  height: 7%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(14, 31, 71, 0.2), transparent);
-}
-.logo3d canvas {
+.file3d canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.logo3d img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 /* § 02 About ------------------------------------------------------------ */
@@ -2007,8 +1990,8 @@ a:focus-visible .nudge {
     --about-cols: minmax(0, 1fr);
     --fold-pad: 40px 32px 48px;
   }
-  .logo3d {
-    max-width: 520px;
+  .file3d {
+    max-width: 500px;
   }
 }
 
