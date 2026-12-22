@@ -62,8 +62,3 @@ export function DrawnTick({
     </svg>
   );
 }
-
-/** A strip of masking tape. Position and rotation come from `style`. */
-export function Tape({ style }: { style: CSSProperties }) {
-  return <span aria-hidden="true" className="tape" style={style} />;
-}

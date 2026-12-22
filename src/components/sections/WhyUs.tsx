@@ -4,6 +4,7 @@ import { WHYS } from '../../data/content';
 import { useMediaQuery, useReducedMotionPref } from '../../hooks/useScroll';
 import { reveal } from '../../lib/motion';
 import { Folder } from '../common/Folder';
+import { SplitHeading } from '../common/SplitHeading';
 import type { FolderItem } from '../common/Folder.types';
 
 const ITEMS: FolderItem[] = WHYS.map((w) => ({
@@ -33,13 +34,13 @@ export function WhyUs() {
 
   return (
     <section id="why" className="why ink" data-screen-label="§04 Why choose us">
-      <div className="sec-num sec-num--ink" aria-hidden="true">
-        § 04
-      </div>
       <motion.div className="why__head" {...reveal('fade')}>
         <div className="why__title">
-          <p className="mono-label why__eyebrow">WHY WORK WITH US</p>
-          <h2 className="h2 why__h2">What you can expect from us.</h2>
+          <p className="eyebrow eyebrow--ink why__eyebrow">
+            <span className="eyebrow__dash" aria-hidden="true" />
+            Why work with us
+          </p>
+          <SplitHeading className="h2 why__h2" text="What you can expect from us." />
         </div>
         <p className="why__sub">Four plain promises about how we handle your file.</p>
       </motion.div>

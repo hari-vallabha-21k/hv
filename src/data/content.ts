@@ -6,10 +6,10 @@ export const VALUES = [
 ];
 
 export const WHYS = [
-  { n: '01', t: 'Professional assistance', d: 'Someone who knows these forms fills them in with you, line by line.' },
-  { n: '02', t: 'Simplified documentation', d: 'One plain list of the documents we need. Nothing extra.' },
-  { n: '03', t: 'Reliable support', d: 'One contact to call or message when a notice or due date comes up.' },
-  { n: '04', t: 'Business-focused solutions', d: "Advice sized for a small business, not a large company's legal team." },
+  { n: '01', t: 'We fill in the forms with you', d: 'Someone who knows these forms fills them in with you, line by line.' },
+  { n: '02', t: 'One list of documents', d: 'One plain list of the documents we need. Nothing extra.' },
+  { n: '03', t: 'One person to call', d: 'One contact to call or message when a notice or due date comes up.' },
+  { n: '04', t: 'Sized for a small business', d: "Advice sized for a small business, not a large company's legal team." },
 ];
 
 export const STEPS = [

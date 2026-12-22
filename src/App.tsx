@@ -42,7 +42,6 @@ function Page() {
     <>
       {/* Everything behind the service drawer goes inert while it's open. */}
       <div className="hv" inert={drawer !== null}>
-        <div className="margin-rule" aria-hidden="true" />
         <ScrollProgress />
         <a href="#main" className="skip-link">
           Skip to content

@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CATEGORIES, SERVICES, inCategory, type Category, type Service } from '../../data/services';
 import { useSite } from '../../context/SiteContext';
@@ -47,12 +47,11 @@ export function Services() {
 
   return (
     <section id="services" className="services section ink" data-screen-label="§03 Services">
-      <div className="services__block" aria-hidden="true" />
       <div className="grid12 services__head">
         <div className="services__title">
           <motion.p className="eyebrow eyebrow--ink" {...reveal('fade')}>
             <span className="eyebrow__dash" aria-hidden="true" />
-            OUR SERVICES
+            Our services
           </motion.p>
           <h2 className="h2x">
             <motion.span className="mask" {...riseMask()}>
@@ -98,7 +97,7 @@ export function Services() {
       </div>
 
       <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${activeIdx}`} className="svc-grid">
-        <motion.div className="ask-tile" {...reveal('land')}>
+        <motion.div className="ask-tile" {...reveal('file')}>
           <span className="ask-tile__dash" aria-hidden="true" />
           <span className="ask-tile__title">Not sure which one you need?</span>
           <span className="ask-tile__body">Describe the problem and we will tell you.</span>
@@ -126,6 +125,13 @@ function ServiceCard({ s, index }: { s: Service; index: number }) {
     openDrawer(s, detailsBtn.current);
   };
 
+  // Feed the pointer position to CSS so the card can light up under the cursor.
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+
   return (
     <motion.div
       layout
@@ -138,53 +144,56 @@ function ServiceCard({ s, index }: { s: Service; index: number }) {
       exit={{ opacity: 0, transition: { duration: 0.18 } }}
       transition={{ layout: { duration: 0.46, ease: EASE } }}
     >
-      <div className="svc-card__inner">
-        <div className="svc-card__top">
-          <span className="svc-card__n">{s.n}</span>
-          <span className="svc-card__cat">{s.cat}</span>
-        </div>
-        <h3 className="svc-card__h3">
-          <span data-name="1" className="svc-card__name">
-            <span className="svc-card__mark" aria-hidden="true" />
-            <span className="svc-card__name-t">{s.name}</span>
-          </span>
-        </h3>
-        <p className="svc-card__desc">{s.desc}</p>
-        <div className="svc-card__tags">
-          {s.tags.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-        <button
-          ref={detailsBtn}
-          type="button"
-          aria-haspopup="dialog"
-          className="svc-card__details"
-          onClick={(e) => openDrawer(s, e.currentTarget)}
-        >
-          Read the details <span aria-hidden="true">+</span>
-        </button>
-        <div className="svc-card__actions">
+      {/* Separate wrapper so the scroll-in movement doesn't override the card's hover lift. */}
+      <motion.div className="svc-card__reveal" {...reveal('file', (index % 3) * 90)}>
+        <div className="svc-card__inner" onPointerMove={onMove}>
+          <div className="svc-card__top">
+            <span className="svc-card__n">{s.n}</span>
+            <span className="svc-card__cat">{s.cat}</span>
+          </div>
+          <h3 className="svc-card__h3">
+            <span data-name="1" className="svc-card__name">
+              <span className="svc-card__mark" aria-hidden="true" />
+              <span className="svc-card__name-t">{s.name}</span>
+            </span>
+          </h3>
+          <p className="svc-card__desc">{s.desc}</p>
+          <div className="svc-card__tags">
+            {s.tags.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
           <button
+            ref={detailsBtn}
             type="button"
-            data-enquire="1"
-            aria-label={`Enquire about ${s.name}`}
-            className="svc-card__enquire"
-            onClick={(e) => enquire(s, e.currentTarget)}
+            aria-haspopup="dialog"
+            className="svc-card__details"
+            onClick={(e) => openDrawer(s, e.currentTarget)}
           >
-            Enquire <span aria-hidden="true">→</span>
+            Read the details <span aria-hidden="true">+</span>
           </button>
-          <a
-            href={waLink(`Hello HV Consultancy. I'd like help with ${s.name}.`)}
-            target="_blank"
-            rel="noopener"
-            aria-label={`WhatsApp us about ${s.name}`}
-            className="wa-round"
-          >
-            <WhatsAppIcon />
-          </a>
+          <div className="svc-card__actions">
+            <button
+              type="button"
+              data-enquire="1"
+              aria-label={`Enquire about ${s.name}`}
+              className="svc-card__enquire"
+              onClick={(e) => enquire(s, e.currentTarget)}
+            >
+              Enquire <span aria-hidden="true">→</span>
+            </button>
+            <a
+              href={waLink(`Hello HV Consultancy. I'd like help with ${s.name}.`)}
+              target="_blank"
+              rel="noopener"
+              aria-label={`WhatsApp us about ${s.name}`}
+              className="wa-round"
+            >
+              <WhatsAppIcon />
+            </a>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

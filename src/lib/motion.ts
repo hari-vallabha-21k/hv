@@ -13,54 +13,39 @@ export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Reveal kinds, ported from the design:
+ * One reveal language for the whole page:
  * - fade:  opacity only
- * - file:  slides up 18px as it fades in, like paper dropped on a pile
- * - land:  drops in from the left with a slight spin, like a sheet set down
- * - rise:  rises out of an overflow mask (parent must clip)
- * - write: wipes in left to right, like handwriting
+ * - file:  rises 28px as it fades in
+ * - write: wipes in left to right (the hero's second line)
  *
- * `rotate` is the element's resting tilt, kept at the end of the reveal.
  * Under reduced motion (MotionConfig reducedMotion="user") Motion drops the
  * movement and keeps the fade.
  */
-export type RevealKind = 'fade' | 'file' | 'land' | 'rise' | 'write';
+export type RevealKind = 'fade' | 'file' | 'write';
 
-const DUR: Record<RevealKind, number> = { fade: 0.5, file: 0.56, land: 0.72, rise: 0.64, write: 0.95 };
+/** Start a reveal once the element is a little way into the screen, so it is actually seen. */
+export const IN_VIEW = { once: true, amount: 0, margin: '0px 0px -6% 0px' } as const;
 
-export function reveal(kind: RevealKind, delayMs = 0, rotate = 0): MotionProps {
+const DUR: Record<RevealKind, number> = { fade: 0.7, file: 0.85, write: 1.1 };
+
+export function reveal(kind: RevealKind, delayMs = 0): MotionProps {
   const delay = delayMs / 1000;
-  const duration = DUR[kind];
-  const t: Transition = { duration, delay, ease: EASE };
+  const t: Transition = { duration: DUR[kind], delay, ease: EASE };
   const hidden: Record<string, number | string> = { opacity: 0 };
   const shown: Record<string, number | string> = { opacity: 1 };
 
   if (kind === 'file') {
-    hidden.y = 18;
+    hidden.y = 28;
     shown.y = 0;
-  } else if (kind === 'rise') {
-    hidden.y = '105%';
-    shown.y = '0%';
-  } else if (kind === 'land') {
-    hidden.x = -40;
-    hidden.y = 30;
-    hidden.rotate = rotate - 5;
-    shown.x = 0;
-    shown.y = 0;
-    shown.rotate = rotate;
   } else if (kind === 'write') {
     hidden.clipPath = 'inset(-10% 100% -20% 0%)';
     shown.clipPath = 'inset(-10% -5% -20% 0%)';
-  }
-  if (kind !== 'land' && rotate) {
-    hidden.rotate = rotate;
-    shown.rotate = rotate;
   }
 
   return {
     initial: hidden,
     whileInView: shown,
-    viewport: { once: true, amount: 0 },
+    viewport: IN_VIEW,
     transition:
       kind === 'write'
         ? { ...t, ease: [0.45, 0.05, 0.55, 0.95], opacity: { duration: 0.08, delay } }
@@ -84,7 +69,7 @@ export function riseChild(delayMs = 0): MotionProps {
   return {
     variants: {
       hidden: { y: '105%', opacity: 0 },
-      shown: { y: '0%', opacity: 1, transition: { duration: DUR.rise, delay: delayMs / 1000, ease: EASE } },
+      shown: { y: '0%', opacity: 1, transition: { duration: 0.9, delay: delayMs / 1000, ease: EASE } },
     },
   };
 }

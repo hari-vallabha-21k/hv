@@ -16,6 +16,7 @@ import {
 import { EASE_CSS, prefersReducedMotion, reveal } from '../../lib/motion';
 import { SITE, WA_GENERAL, mailHref, telHref, waLink } from '../../lib/site';
 import { WhatsAppIcon } from '../common/Icons';
+import { SplitHeading } from '../common/SplitHeading';
 
 type Status = 'idle' | 'loading' | 'received' | 'success';
 type Field = keyof EnquiryValues;
@@ -66,11 +67,9 @@ function ContactSide() {
     <div className="contact__side ink">
       <motion.p className="eyebrow eyebrow--ink" {...reveal('fade')}>
         <span className="eyebrow__dash" aria-hidden="true" />
-        CONTACT
+        Contact
       </motion.p>
-      <motion.h2 className="h2 contact__h2" {...reveal('file')}>
-        Tell us what <em>you need.</em>
-      </motion.h2>
+      <SplitHeading className="h2 contact__h2" text="Tell us what" accent="you need." />
       <motion.p className="contact__sub" {...reveal('file', 80)}>
         Call, message or fill in the form. We'll call you within 1 business day.
       </motion.p>
