@@ -45,10 +45,10 @@
   --mono: 'Plus Jakarta Sans', system-ui, sans-serif;
   --gutL: 80px;
   --gutR: 80px;
-  --sy: 88px;
-  --why-pt: 88px;
-  --why-pb: 88px;
-  --foot-pt: 64px;
+  --sy: 72px;
+  --why-pt: 72px;
+  --why-pb: 72px;
+  --foot-pt: 56px;
   --tape-mt: 56px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow: 0 1px 1px rgba(14, 31, 71, 0.06), 2px 3px 8px rgba(14, 31, 71, 0.09);
@@ -506,7 +506,7 @@ a:focus-visible .nudge {
   grid-template-columns: var(--hero-cols, minmax(0, 1.12fr) minmax(0, 0.88fr));
   gap: var(--hero-gap, 48px);
   align-items: center;
-  padding: var(--hero-pt, 128px) var(--gutR, 64px) var(--hero-pb, 32px) var(--gutL, 136px);
+  padding: var(--hero-pt, 112px) var(--gutR, 64px) var(--hero-pb, 32px) var(--gutL, 136px);
   min-height: var(--hero-min, min(560px, 100svh));
   box-sizing: border-box;
 }
@@ -1447,7 +1447,7 @@ a:focus-visible .nudge {
   grid-column: var(--mhalf, 8 / span 2);
 }
 .footer__col--c {
-  grid-column: var(--mhalf, 10 / span 3);
+  grid-column: var(--mf, 10 / span 3);
 }
 .footer__list {
   display: grid;
@@ -1686,13 +1686,13 @@ a:focus-visible .nudge {
     --gutL: 80px;
     --gutR: 40px;
     --ruleX: 52px;
-    --sy: 72px;
+    --sy: 56px;
     --mf: 1 / -1;
     --mhalf: span 6;
     --steps-cols: minmax(0, 1fr);
     --step-cols: 56px minmax(0, 1fr);
     --tape-mt: 48px;
-    --hero-pt: 128px;
+    --hero-pt: 104px;
     --hero-min: 0px;
   }
 }
@@ -1752,9 +1752,9 @@ a:focus-visible .nudge {
     --h3w: 30px;
     --h3p: 26px;
     --lead: 18px;
-    --sy: 56px;
-    --hero-pt: 104px;
-    --hero-pb: 32px;
+    --sy: 48px;
+    --hero-pt: 92px;
+    --hero-pb: 24px;
     --hero-min: 0px;
     --tape-mt: 36px;
     --h3c: 24px;
@@ -1763,12 +1763,12 @@ a:focus-visible .nudge {
     --cside-pad: 32px 22px;
     --cform-pad: 28px 20px;
     --why-gap: 28px;
-    --why-pt: 56px;
-    --why-pb: 56px;
+    --why-pt: 48px;
+    --why-pb: 48px;
     --why-meta: 100%;
     --steps-cols: minmax(0, 1fr);
     --step-cols: 56px minmax(0, 1fr);
-    --foot-pt: 48px;
+    --foot-pt: 40px;
     --foot-cols: 2;
     --statement: 24px;
     --hero-gap: 16px;
